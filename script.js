@@ -8,6 +8,9 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
 }
+addEventListener("pointerdown", () => {
+  try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) {}
+}, { once: true });
 addEventListener("resize", resize); resize();
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb08a96, .9));
 const light = new THREE.DirectionalLight(0xffffff, .35); light.position.set(4, 8, 6); scene.add(light);
