@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{overflow:hidden;background:#ecd5da;color:#7d3f5c;font-family:"Trebuchet MS",sans-serif;touch-action:none}
+canvas{display:block}
+button{font:bold 18px "Trebuchet MS",sans-serif;background:#fbf3f1;color:#7d3f5c;border:3px solid #a8627e;box-shadow:0 4px 0 #a8627e;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a8627e}
+#hint{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-size:18px;font-weight:bold}
+#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:36px monospace;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+#note{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,380px);padding:12px 16px;border-radius:14px;text-align:left;animation:drop .6s ease-out}
+#note>*{display:block}
+#note span{font-weight:normal;margin:5px 0;line-height:1.35}
+#note small{opacity:.6}
+#note:active{transform:translateX(-50%)}
+@keyframes drop{from{top:-140px}}
+#card p{white-space:pre-line}
+#pad{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,58px);gap:6px}
+#pad button{height:58px}
+[data-k=up]{grid-column:2}[data-k=left]{grid-row:2;grid-column:1}[data-k=down]{grid-row:2;grid-column:2}[data-k=right]{grid-row:2;grid-column:3}
+#mine{position:fixed;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));width:84px;height:84px}
+#card{position:fixed;top:8%;left:50%;transform:translateX(-50%);width:min(90vw,420px);padding:22px;background:#fbf3f1;border:10px solid #fff;outline:3px solid #a8627e;text-align:center}
+#card[hidden]{display:none}
+#card h1{font-size:30px;margin-bottom:10px}
+#card p{line-height:1.5;margin-bottom:16px}
+#card button{padding:8px 16px}

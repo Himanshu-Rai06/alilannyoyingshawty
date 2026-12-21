@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A little surprise for you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="hint"></p>
+<button id="note"><b>🖱️ Lost Cursor Consultant</b><span>let's keep it simple, remove that ugly block that doesn't belong there</span><small>Tap to close</small></button>
+<div id="cross">+</div>
+<div id="pad">
+  <button data-k="up" aria-label="Walk forward">▲</button>
+  <button data-k="left" aria-label="Walk left">◀</button>
+  <button data-k="down" aria-label="Walk back">▼</button>
+  <button data-k="right" aria-label="Walk right">▶</button>
+</div>
+<button id="mine">Mine</button>
+<div id="card" hidden>
+  <h1></h1><p></p>
+  <button id="close">Look around</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
