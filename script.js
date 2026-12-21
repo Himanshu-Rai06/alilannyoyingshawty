@@ -91,7 +91,10 @@ const girl = makeGirl(); girl.position.set(0, 0, 4); scene.add(girl);
 const $ = s => document.querySelector(s);
 const hint = t => $("#hint").textContent = t;
 hint("Mine the odd block to find the house key");
-let hits = 0, swing = 0, party = false, walk = 0;
+let hits = 0, swing = 0, party = false, walk = 0, vy = 0, onGround = true;
+function jump() {
+  if (onGround) { vy = 7.5; onGround = false; }
+}
 const keys = {}, confetti = [];
 
 const ray = new THREE.Raycaster(), aim = new THREE.Vector3();
@@ -125,7 +128,8 @@ const map = { ArrowUp: "up", w: "up", ArrowDown: "down", s: "down", ArrowLeft: "
 addEventListener("keydown", e => {
   const k = map[e.key] || map[e.key.toLowerCase()];
   if (k) { keys[k] = true; e.preventDefault(); }
-  if (e.key === " " && !e.repeat) { e.preventDefault(); mine(); }
+  if (e.key === "Enter" && !e.repeat) { e.preventDefault(); mine(); }
+  if (e.key === " ") { e.preventDefault(); if (!e.repeat) jump(); }
 });
 addEventListener("keyup", e => keys[map[e.key] || map[e.key.toLowerCase()]] = false);
 addEventListener("blur", () => Object.keys(keys).forEach(k => keys[k] = false));
@@ -134,7 +138,7 @@ document.querySelectorAll("#pad button").forEach(b => {
   b.onpointerup = b.onpointerleave = b.onpointercancel = () => keys[b.dataset.k] = false;
 });
 $("#mine").onpointerdown = mine;
-
+$("#jump").onpointerdown = e => { e.preventDefault(); jump(); };
 function blocked(x, z) {
   if (x < -9 || x > 9 || z < -10 || z > 8) return true;
   if (trees.some(([a, b]) => Math.hypot(x - a, z - b) < .7)) return true;
