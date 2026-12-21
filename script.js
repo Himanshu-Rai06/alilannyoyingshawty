@@ -105,7 +105,7 @@ function mine() {
   if (hits >= 4) return;
   ray.set(camera.position, aim);
   if (!ray.intersectObject(ore).length) return hint("Put the + on the odd block, then mine");
-  if (girl.position.distanceTo(ore.position) > 4) return hint("Walk a little closer to the block");
+  if (Math.hypot(girl.position.x - ore.position.x, girl.position.z - ore.position.z) > 4) return hint("Walk a little closer to the block");
   hits++; ore.scale.setScalar(1 - hits * .1);
   if (hits === 4) { scene.remove(ore); door.visible = false; hint("You found the key! Go inside the house"); }
   else hint("Keep mining! " + (4 - hits) + " to go");
@@ -197,6 +197,9 @@ camera.position.set(0, 5, 11);
     if (!blocked(p.x, p.z + dz * n)) p.z += dz * n;
     girl.rotation.y = Math.atan2(dx, dz); walk += dt * 10;
   }
+  vy -= 20 * dt;
+  p.y += vy * dt;
+  if (p.y <= 0) { p.y = 0; vy = 0; onGround = true; }
   const a = dx || dz ? Math.sin(walk) * .7 : 0;
   girl.legs[0].rotation.x = girl.arms[0].rotation.x = a;
   girl.legs[1].rotation.x = -a;
@@ -206,7 +209,7 @@ camera.position.set(0, 5, 11);
   roof.concat(front).forEach(m => m.visible = !inside);
   const far = inside ? 5 : 7, c = Math.cos(pitch);
   const look = new THREE.Vector3(-Math.sin(yaw) * c, -Math.sin(pitch), -Math.cos(yaw) * c);
-  const goal = new THREE.Vector3(p.x, 2.2, p.z).addScaledVector(look, -far);
+  const goal = new THREE.Vector3(p.x, 2.2 + p.y * .5, p.z).addScaledVector(look, -far);
   goal.y = Math.max(.6, goal.y);
   camera.position.lerp(goal, .2);
   camera.lookAt(look.add(camera.position));
