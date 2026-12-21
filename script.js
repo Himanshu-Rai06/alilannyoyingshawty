@@ -96,6 +96,7 @@ const hint = t => $("#hint").textContent = t;
 hint("Mine the odd block to find the house key");
 let hits = 0, swing = 0, party = false, walk = 0, vy = 0, onGround = true;
 function jump() {
+  console.log("jump!", onGround);
   if (onGround) { vy = 7.5; onGround = false; }
 }
 const keys = {}, confetti = [];
